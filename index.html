@@ -3,23 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Basic Calculator</title>
+    <title>Times das Américas | Liquipedia</title>
     <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
-    <div class="calculadora">
-        <h1>Calculadora</h1>
-        <div class="cinputs">
-            <label for="n1">Primeiro número</label>
-            <input type="number" name="n1" id="n1"> +
-            <label for="n2">Segundo número</label>
-            <input type="number" name="n2" id="n2">
-            <input class="btn-primary" onclick="somar()" type="button" value="Somar" id="somar">
-        </div>
-        <p id="res">Resultado</p>
-    </div>
+    <main>
+        <header>
+            <h1>Times das Américas</h1>
+            <p>
+                Lista de organizações, jogadores e treinadores baseada no portal
+                <a href="https://liquipedia.net/leagueoflegends/Portal:Teams/Americas" target="_blank" rel="noreferrer">
+                    Liquipedia (Americas)
+                </a>.
+                Clique em “Carregar dados” para preencher a tabela.
+            </p>
+        </header>
 
-<script src="script.js"></script>
+        <section class="controls">
+            <button id="load-data">Carregar dados</button>
+            <input
+                id="search"
+                type="search"
+                placeholder="Pesquisar time, jogador ou treinador"
+                disabled
+            >
+            <select id="league-filter" disabled>
+                <option value="all">Todas as ligas</option>
+            </select>
+            <div class="status" id="status">Aguardando carregamento.</div>
+        </section>
+
+        <section class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Liga</th>
+                        <th>Time</th>
+                        <th>Jogadores</th>
+                        <th>Treinadores</th>
+                    </tr>
+                </thead>
+                <tbody id="teams-body">
+                    <tr class="empty-row">
+                        <td colspan="4">Clique em “Carregar dados” para preencher a tabela.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <p class="footer">
+            Fonte: Liquipedia. Os dados podem variar conforme atualizações do site.
+        </p>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
